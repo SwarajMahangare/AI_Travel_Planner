@@ -1,0 +1,332 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Personalized Ai travel Planner</title>-->
+<!--</head>-->
+<!--<body>-->
+<!--    <h2>Personalized Ai travel Planner</h2>-->
+<!--    <br>-->
+<!--    <form action="" method="post">-->
+<!--        <label>Enter your name:</label>-->
+<!--        <br>-->
+<!--        <input type="text" name="name" placeholder="Enter your name">-->
+<!--        <br><br>-->
+<!--        <label>Enter your age:</label>-->
+<!--        <br>-->
+<!--        <input type="number" name="age" placeholder="Enter your age">-->
+<!--        <br><br>-->
+<!--        <label>Enter your destination:</label>-->
+<!--        <br>-->
+<!--        <input type="text" name="des" placeholder="where do you want to travel">-->
+<!--        <br><br>-->
+<!--        <label>Enter your budget:</label>-->
+<!--        <br>-->
+<!--        <input type="number" name="budget" placeholder="Enter your budget">-->
+<!--        <br><br>-->
+<!--        <label>Enter number of days to stay:</label>-->
+<!--        <br>-->
+<!--        <input type="number" name="days" placeholder="number of days">-->
+<!--        <br><br>-->
+<!--        <label>number of people:</label>-->
+<!--        <br>-->
+<!--        <input type="number" name="num_of_people" placeholder="Enter number of people">-->
+<!--        <br><br>-->
+<!--        <label>select hostel type:</label>-->
+<!--        <br>-->
+<!--        <select name="hotel">-->
+<!--            <option value="no choice">no choice</option>-->
+<!--            <option value="budget friendly hotel">budget friendly hotel</option>-->
+<!--            <option value="three star hotel">three star hotel</option>-->
+<!--            <option  value="five star hotel">five star hotel</option>-->
+<!--        </select>-->
+<!--        <br><br>-->
+<!--        <label>select transport facility:</label>-->
+<!--        <br>-->
+<!--        <select name="transport">-->
+<!--            <option value="bus">bus</option>-->
+<!--            <option value="train">train</option>-->
+<!--            <option value="flight">flight</option>-->
+<!--        </select>-->
+<!--        <br><br>-->
+<!--        <label>select food type:</label>-->
+<!--        <br>-->
+<!--        <select name="food">-->
+<!--            <option value="veg">veg</option>-->
+<!--            <option value="non-veg">non-veg</option>-->
+<!--        </select>-->
+<!--        <br><br>-->
+<!--        <label>select climate/weather:</label>-->
+<!--        <br>-->
+<!--        <select name="climate">-->
+<!--            <option value="mansoon">mansoon</option>-->
+<!--            <option value="summer">summer</option>-->
+<!--            <option value="winter">winter</option>-->
+<!--        </select>-->
+<!--        <br><br>-->
+<!--        <input type="submit" value="generate travel plan" class="submit-btn">-->
+
+
+<!--    </form>-->
+
+<!--</body>-->
+<!--</html>-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🌍 AI Travel Planner</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(-45deg,#1e3c72,#2a5298,#6dd5ed,#2193b0);
+    background-size:400% 400%;
+    animation:bg 10s ease infinite;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+}
+
+.card{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(0,0,0,0.3);
+    color:white;
+}
+
+h1{
+    text-align:center;
+}
+
+.progress{
+    width:100%;
+    height:10px;
+    background:rgba(255,255,255,0.3);
+    border-radius:20px;
+    margin-bottom:20px;
+}
+
+.bar{
+    height:100%;
+    width:20%;
+    background:#00e5ff;
+    border-radius:20px;
+    transition:0.3s;
+}
+
+.step{
+    display:none;
+}
+
+.step.active{
+    display:block;
+}
+
+label{
+    display:block;
+    margin-top:12px;
+    font-weight:bold;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+}
+
+.btns{
+    display:flex;
+    justify-content:space-between;
+    margin-top:20px;
+}
+
+button,input[type=submit]{
+    padding:10px 15px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.next{background:#00c6ff;color:white;}
+.prev{background:#555;color:white;}
+.submit{background:#ff512f;color:white;}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+
+<h1>🌍 AI Travel Planner ✈️</h1>
+
+<div class="progress">
+    <div class="bar" id="bar"></div>
+</div>
+
+<form method="post">
+
+<!-- STEP 1 -->
+<div class="step active">
+    <h3>👤 Step 1 - Personal Info</h3>
+
+    <label>Name</label>
+    <input type="text" name="name" required>
+
+    <label>Age</label>
+    <input type="number" name="age" required>
+
+    <div class="btns">
+        <span></span>
+        <button type="button" class="next">Next ➜</button>
+    </div>
+</div>
+
+<!-- STEP 2 -->
+<div class="step">
+    <h3>🌍 Step 2 - Destination</h3>
+
+    <label>Destination</label>
+    <input type="text" name="des" required>
+
+    <label>Budget</label>
+    <input type="number" name="budget" required>
+
+    <div class="btns">
+        <button type="button" class="prev">⬅ Back</button>
+        <button type="button" class="next">Next ➜</button>
+    </div>
+</div>
+
+<!-- STEP 3 -->
+<div class="step">
+    <h3>📅 Step 3 - Trip Info</h3>
+
+    <label>Days</label>
+    <input type="number" name="days" required>
+
+    <label>People</label>
+    <input type="number" name="num_of_people" required>
+
+    <div class="btns">
+        <button type="button" class="prev">⬅ Back</button>
+        <button type="button" class="next">Next ➜</button>
+    </div>
+</div>
+
+<!-- STEP 4 -->
+<div class="step">
+    <h3>🏨 Step 4 - Preferences</h3>
+
+    <label>Hotel</label>
+    <select name="hotel">
+        <option>Budget</option>
+        <option>3 Star</option>
+        <option>5 Star</option>
+    </select>
+
+    <label>Transport</label>
+    <select name="transport">
+        <option>Bus</option>
+        <option>Train</option>
+        <option>Flight</option>
+    </select>
+
+    <div class="btns">
+        <button type="button" class="prev">⬅ Back</button>
+        <button type="button" class="next">Next ➜</button>
+    </div>
+</div>
+
+<!-- STEP 5 -->
+<div class="step">
+
+    <h3>🍽️ Step 5 - Final</h3>
+
+    <label>Food</label>
+    <select name="food">
+        <option>Veg</option>
+        <option>Non-Veg</option>
+    </select>
+
+    <label>Climate</label>
+    <select name="climate">
+        <option>Monsoon</option>
+        <option>Summer</option>
+        <option>Winter</option>
+    </select>
+
+    <div class="btns">
+        <button type="button" class="prev">⬅ Back</button>
+        <input type="submit" class="submit" value="🚀 Generate Plan">
+    </div>
+
+</div>
+
+</form>
+
+</div>
+</div>
+
+<script>
+
+let steps=document.querySelectorAll(".step");
+let next=document.querySelectorAll(".next");
+let prev=document.querySelectorAll(".prev");
+let bar=document.getElementById("bar");
+
+let i=0;
+
+function show(x){
+    steps.forEach(s=>s.classList.remove("active"));
+    steps[x].classList.add("active");
+    bar.style.width=((x+1)/steps.length)*100+"%";
+}
+
+next.forEach(btn=>{
+    btn.addEventListener("click",()=>{
+        if(i<steps.length-1){
+            i++;
+            show(i);
+        }
+    });
+});
+
+prev.forEach(btn=>{
+    btn.addEventListener("click",()=>{
+        if(i>0){
+            i--;
+            show(i);
+        }
+    });
+});
+
+</script>
+
+</body>
+</html>

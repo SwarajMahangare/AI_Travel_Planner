@@ -1,0 +1,180 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Result</title>-->
+<!--</head>-->
+<!--<body>-->
+<!--    {{result | safe}}-->
+
+<!--</body>-->
+<!--</html>-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌍 AI Travel Planner</title>
+
+<style>
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    margin:0;
+    background:#0f172a;
+    color:white;
+}
+
+body.light{
+    background:#f5f5f5;
+    color:#111;
+}
+
+.container{
+    width:90%;
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.toolbar{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+}
+
+button{
+    padding:10px 14px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.theme{background:#374151;color:white;}
+.pdf{background:#22c55e;color:white;}
+.home{background:#ff5722;color:white;}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    padding:20px;
+    border-radius:15px;
+    border-left:5px solid #00c6ff;
+    cursor:pointer;
+    line-height:1.8;
+}
+
+body.light .card{
+    background:white;
+    border-left:5px solid #0072ff;
+}
+
+.card:hover{
+    transform:scale(1.01);
+    transition:0.2s;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌍 AI Travel Planner ✈️</h1>
+
+<div class="toolbar">
+
+<button class="theme" onclick="toggleTheme()">🌙 Theme</button>
+
+<button class="pdf" onclick="downloadPDF()">📄 PDF</button>
+
+<button class="home" onclick="window.location.href='/'">🏠 Home</button>
+
+</div>
+
+<!-- 🔥 RESULT BOX -->
+<div class="card" id="printArea" onclick="speakBox()">
+    {{ result | safe }}
+</div>
+
+</div>
+
+<script>
+
+// 🌙 Theme
+function toggleTheme(){
+    document.body.classList.toggle("light");
+}
+
+// 🎤 Voice setup
+let voices = [];
+
+function loadVoices(){
+    voices = speechSynthesis.getVoices();
+}
+
+speechSynthesis.onvoiceschanged = loadVoices;
+loadVoices();
+
+// 🔊 FULL BOX SPEAK (IMPORTANT FIX)
+function speakBox(){
+
+    speechSynthesis.cancel();
+
+    let text = document.getElementById("printArea").innerText;
+
+    let msg = new SpeechSynthesisUtterance(text);
+
+    let voice =
+        voices.find(v => v.lang.includes("en-IN")) ||
+        voices.find(v => v.lang.includes("en-US")) ||
+        voices.find(v => v.lang.includes("en"));
+
+    if(voice){
+        msg.voice = voice;
+    }
+
+    msg.lang = "en-IN";
+    msg.rate = 0.95;
+    msg.pitch = 1;
+
+    speechSynthesis.speak(msg);
+}
+
+// 📄 PDF
+function downloadPDF(){
+
+    let content = document.getElementById("printArea").innerHTML;
+
+    let win = window.open();
+
+    win.document.write(`
+        <html>
+        <head>
+        <title>Travel Plan</title>
+        <style>
+            body{font-family:Segoe UI;padding:20px;line-height:1.8;}
+        </style>
+        </head>
+        <body>${content}</body>
+        </html>
+    `);
+
+    win.document.close();
+    win.print();
+}
+
+</script>
+
+</body>
+</html>
